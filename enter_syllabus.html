@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Enter Syllabus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f0f8ff; /* Light blue background */
+            color: #004080; /* Dark blue text */
+        }
+        h1 {
+            text-align: center;
+            color: #00264d; /* Darker blue for title */
+        }
+        .form-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+        label {
+            font-weight: bold;
+            color: #00264d;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 15px;
+            border: 1px solid #004080;
+            border-radius: 5px;
+        }
+        button {
+            background: #004080;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+        }
+        button:hover {
+            background: #00264d;
+        }
+    </style>
+</head>
+<body>
+    <h1>Admin - Enter Syllabus</h1>
+    <div class="form-container">
+        <form action="/add_syllabus" method="POST">
+           
+
+            <!-- Subject 1 -->
+            <label for="subject1">Subject 1:</label>
+            <input type="text" id="subject1" name="subject1" required>
+            <label for="content1">Content:</label>
+            <textarea id="content1" name="content1" rows="2" required></textarea>
+
+            <!-- Subject 2 -->
+            <label for="subject2">Subject 2:</label>
+            <input type="text" id="subject2" name="subject2" required>
+            <label for="content2">Content:</label>
+            <textarea id="content2" name="content2" rows="2" required></textarea>
+
+            <!-- Subject 3 -->
+            <label for="subject3">Subject 3:</label>
+            <input type="text" id="subject3" name="subject3" required>
+            <label for="content3">Content:</label>
+            <textarea id="content3" name="content3" rows="2" required></textarea>
+
+            <!-- Subject 4 -->
+            <label for="subject4">Subject 4:</label>
+            <input type="text" id="subject4" name="subject4" required>
+            <label for="content4">Content:</label>
+            <textarea id="content4" name="content4" rows="2" required></textarea>
+
+            <!-- Subject 5 -->
+            <label for="subject5">Subject 5:</label>
+            <input type="text" id="subject5" name="subject5" required>
+            <label for="content5">Content:</label>
+            <textarea id="content5" name="content5" rows="2" required></textarea>
+
+            <!-- Subject 6 -->
+            <label for="subject6">Subject 6:</label>
+            <input type="text" id="subject6" name="subject6" required>
+            <label for="content6">Content:</label>
+            <textarea id="content6" name="content6" rows="2" required></textarea>
+
+       
+
+            <button type="submit">Submit Syllabus</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllabus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f0f8ff; /* Light blue background */
+            color: #004080; /* Dark blue text */
+        }
+        h1 {
+            text-align: center;
+            color: #00264d; /* Darker blue for title */
+        }
+        .syllabus-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background: #cce5ff; /* Light blue list items */
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        strong {
+            color: #00264d; /* Dark blue for subject titles */
+        }
+    </style>
+</head>
+<body>
+    <h1> Syllabus</h1>
+    <div class="syllabus-container">
+        <ul>
+            <li><strong>{{ syllabus[0].subject }}</strong>: {{ syllabus[0].content }}</li>
+            <li><strong>{{ syllabus[1].subject }}</strong>: {{ syllabus[1].content }}</li>
+            <li><strong>{{ syllabus[2].subject }}</strong>: {{ syllabus[2].content }}</li>
+            <li><strong>{{ syllabus[3].subject }}</strong>: {{ syllabus[3].content }}</li>
+            <li><strong>{{ syllabus[4].subject }}</strong>: {{ syllabus[4].content }}</li>
+            <li><strong>{{ syllabus[5].subject }}</strong>: {{ syllabus[5].content }}</li>
+            <li><strong>{{ syllabus[6].subject }}</strong>: {{ syllabus[6].content }}</li>
+        </ul>
+    </div>
+</body>
+</html>

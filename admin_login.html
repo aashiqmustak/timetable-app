@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #002244, #0056b3, #0080ff);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            opacity: 0.2;
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: floatAnimation 8s infinite alternate;
+        }
+
+        .floating-element:nth-child(1) { top: 10%; left: 10%; background-image: url('https://cdn-icons-png.flaticon.com/512/2972/2972496.png'); animation-duration: 7s; }
+        .floating-element:nth-child(2) { top: 50%; left: 70%; background-image: url('https://cdn-icons-png.flaticon.com/512/681/681611.png'); animation-duration: 6s; }
+        .floating-element:nth-child(3) { top: 80%; left: 30%; background-image: url('https://cdn-icons-png.flaticon.com/512/2436/2436933.png'); animation-duration: 9s; }
+        .floating-element:nth-child(4) { top: 20%; left: 60%; background-image: url('https://cdn-icons-png.flaticon.com/512/861/861034.png'); animation-duration: 10s; }
+        .floating-element:nth-child(5) { top: 70%; left: 15%; background-image: url('https://cdn-icons-png.flaticon.com/512/1055/1055645.png'); animation-duration: 11s; }
+        .floating-element:nth-child(6) { top: 30%; left: 80%; background-image: url('https://cdn-icons-png.flaticon.com/512/2972/2972506.png'); animation-duration: 12s; }
+        .floating-element:nth-child(7) { top: 60%; left: 40%; background-image: url('https://cdn-icons-png.flaticon.com/512/2972/2972515.png'); animation-duration: 8s; }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0px) scale(1); opacity: 0.2; }
+            50% { transform: translateY(-30px) scale(1.2); opacity: 0.4; }
+            100% { transform: translateY(0px) scale(1); opacity: 0.2; }
+        }
+
+        /* Login Box */
+        .login-container {
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 30, 60, 0.85);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 350px;
+            color: white;
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #00bfff;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            outline: none;
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #00bfff;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            font-weight: bold;
+        }
+
+        .login-btn:hover {
+            background: #009acd;
+            transform: scale(1.05);
+        }
+
+        .signup-link {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: #00bfff;
+            text-decoration: none;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <div class="login-container">
+        <h2>Admin Login</h2>
+        <form id="loginForm">
+            <input class="input-field" type="text" name="username" placeholder="Username" required>
+            <input class="input-field" type="password" name="password" placeholder="Password" required>
+            <button class="login-btn" type="submit">Login</button>
+
+            <p class="error-message" id="errorMessage"></p>
+        </form>
+        <p class="signup-link">Don't have an account? <a href="/admin/signup">Signup here</a></p>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async function(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            let formData = new FormData(this);
+
+            try {
+                let response = await fetch("/admin/login", {
+                    method: "POST",
+                    body: formData
+                });
+
+                let result = await response.json();
+                
+                if (result.success) {
+                    alert(result.message);
+                    window.location.href = "/admin/dashboard"; // ✅ Redirect after successful login
+                } else {
+                    document.getElementById("errorMessage").innerText = result.message; // Show error message
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Login failed. Please try again.");
+            }
+        });
+    </script>
+</body>
+</html>

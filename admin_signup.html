@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Signup</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #001f3f, #00509e, #00aaff);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            opacity: 0.2;
+            background-size: contain;
+            background-repeat: no-repeat;
+            filter: invert(0%);
+            animation: floatAnimation 8s infinite alternate;
+        }
+
+        .floating-element:nth-child(1) { top: 10%; left: 10%; background-image: url('https://cdn-icons-png.flaticon.com/512/1995/1995500.png'); animation-duration: 7s; }
+        .floating-element:nth-child(2) { top: 20%; left: 60%; background-image: url('https://cdn-icons-png.flaticon.com/512/1995/1995535.png'); animation-duration: 6s; }
+        .floating-element:nth-child(3) { top: 50%; left: 80%; background-image: url('https://cdn-icons-png.flaticon.com/512/1995/1995597.png'); animation-duration: 9s; }
+        .floating-element:nth-child(4) { top: 70%; left: 40%; background-image: url('https://cdn-icons-png.flaticon.com/512/1995/1995585.png'); animation-duration: 10s; }
+        .floating-element:nth-child(5) { top: 30%; left: 20%; background-image: url('https://cdn-icons-png.flaticon.com/512/1995/1995557.png'); animation-duration: 11s; }
+        .floating-element:nth-child(6) { top: 80%; left: 15%; background-image: url('https://cdn-icons-png.flaticon.com/512/1995/1995563.png'); animation-duration: 12s; }
+        .floating-element:nth-child(7) { top: 60%; left: 70%; background-image: url('https://cdn-icons-png.flaticon.com/512/1995/1995542.png'); animation-duration: 8s; }
+        .floating-element:nth-child(8) { top: 40%; left: 50%; background-image: url('https://cdn-icons-png.flaticon.com/512/1995/1995570.png'); animation-duration: 9s; }
+        .floating-element:nth-child(9) { top: 15%; left: 75%; background-image: url('https://cdn-icons-png.flaticon.com/512/1995/1995603.png'); animation-duration: 10s; }
+        .floating-element:nth-child(10) { top: 85%; left: 35%; background-image: url('https://cdn-icons-png.flaticon.com/512/1995/1995612.png'); animation-duration: 7s; }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0px) scale(1); opacity: 0.2; }
+            50% { transform: translateY(-30px) scale(1.2); opacity: 0.4; }
+            100% { transform: translateY(0px) scale(1); opacity: 0.2; }
+        }
+
+        .signup-container {
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 30, 60, 0.85);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 350px;
+            color: white;
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #00cfff;
+            letter-spacing: 1px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            outline: none;
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #00cfff;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            font-weight: bold;
+        }
+
+        .signup-btn:hover {
+            background: #009acd;
+            transform: scale(1.05);
+        }
+
+        .signup-link a {
+            color: #00cfff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <div class="signup-container">
+        <h2>Admin Signup</h2>
+        <form id="signupForm">
+            <input class="input-field" type="text" name="username" placeholder="Username" required>
+            <input class="input-field" type="password" name="password" placeholder="Password" required>
+            <button class="signup-btn" type="submit">Sign Up</button>
+        </form>
+        <p class="signup-link">Already have an account? <a href="/admin/login">Login here</a></p>
+    </div>
+
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", async function(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            let formData = new FormData(this);
+
+            try {
+                let response = await fetch("/admin/signup", {
+                    method: "POST",
+                    body: formData
+                });
+
+                let result = await response.json();
+                alert(result.message);
+
+                if (result.success) {
+                    window.location.href = "/admin/login"; // Redirect after successful signup
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Signup failed. Please try again.");
+            }
+        });
+    </script>
+</body>
+</html>
